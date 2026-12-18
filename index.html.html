@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Charitha</title>
+<meta name="claude:search" content="A single-page birthday greeting for a best friend named Charitha. A soft fade-in, floating balloons and drifting confetti lead to a heartfelt message card, three short friendship highlights and a closing wish. Has a Play celebration music button. Warm blush and plum colors, minimal and elegant, like a digital birthday card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF1EC; --bg2:#FBE3E6; --ink:#3A2233; --muted:#7A5A6A; --card:rgba(255,255,255,.72);
+  --line:rgba(58,34,51,.14); --accent:#B5406C; --gold:#D99A2B;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#26151F; --bg2:#33192B; --ink:#FBE8E1; --muted:#D2B3C0; --card:rgba(255,255,255,.07);
+    --line:rgba(251,232,225,.16); --accent:#F0A3BF; --gold:#F2C46B; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#26151F; --bg2:#33192B; --ink:#FBE8E1; --muted:#D2B3C0; --card:rgba(255,255,255,.07);
+  --line:rgba(251,232,225,.16); --accent:#F0A3BF; --gold:#F2C46B; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; font-family:var(--sans); color:var(--ink); line-height:1.7; font-size:17px;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%) fixed; background-color:var(--bg);
+  overflow-x:hidden; animation:pageIn 1.6s ease both;
+}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+
+/* floating layer */
+.sky{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0}
+.balloon{
+  position:absolute; bottom:-160px; width:var(--s); height:calc(var(--s)*1.22);
+  background:var(--c); border-radius:50% 50% 48% 48%/ 45% 45% 55% 55%; opacity:.82;
+  animation:rise var(--d) linear var(--delay) infinite, sway 5s ease-in-out var(--delay) infinite alternate;
+}
+.balloon::before{content:""; position:absolute; top:14%; left:20%; width:22%; height:26%; border-radius:50%; background:rgba(255,255,255,.45); transform:rotate(25deg)}
+.balloon::after{content:""; position:absolute; top:100%; left:50%; width:1px; height:70px; background:var(--line)}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-130vh)}}
+@keyframes sway{from{margin-left:-14px}to{margin-left:14px}}
+.confetti{
+  position:absolute; top:-20px; width:8px; height:14px; background:var(--c); opacity:.75; border-radius:2px;
+  animation:fall var(--d) linear var(--delay) infinite;
+}
+@keyframes fall{
+  0%{transform:translate3d(0,0,0) rotate(0)}
+  100%{transform:translate3d(var(--x),110vh,0) rotate(540deg)}
+}
+
+main{position:relative; z-index:1; max-width:640px; margin:0 auto; padding:0 24px 72px}
+.hero{min-height:92vh; min-height:92svh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center}
+.hero p.lead{margin:0 0 6px; font-size:1.05rem; color:var(--muted); letter-spacing:.02em; animation:rise-in 1.4s ease .5s both}
+.hero h1{
+  margin:0; font-family:var(--serif); font-weight:500; font-style:italic; line-height:1;
+  font-size:clamp(3rem,13vw,5.8rem); text-wrap:balance; color:var(--accent); animation:rise-in 1.6s ease .5s both;
+}
+.hero .age{margin:18px 0 0; color:var(--gold); font-family:var(--serif); font-size:1.35rem; font-style:italic; animation:rise-in 1.4s ease 1.3s both}
+.hint{margin-top:44px; width:1px; height:46px; background:linear-gradient(var(--line),transparent); animation:rise-in 1.4s ease 2s both}
+@keyframes rise-in{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
+
+.music{margin-top:34px; font:inherit; font-weight:500; font-size:1.1rem; padding:18px 36px; min-height:56px; border:0; border-radius:999px; background:var(--accent); color:var(--bg); cursor:pointer; box-shadow:0 10px 30px -12px var(--accent); transition:transform .3s ease; animation:rise-in 1.4s ease 1.8s both}
+.music:hover{transform:translateY(-2px)}
+.music:focus-visible{outline:3px solid var(--gold); outline-offset:4px}
+
+/* cards */
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:22px; padding:34px 28px;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); margin-bottom:28px;
+  opacity:0; transform:translateY(26px) scale(.98); filter:blur(4px);
+  transition:opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1), filter 1.1s ease;
+}
+.card.show{opacity:1; transform:none; filter:none}
+.message{font-family:var(--serif); font-size:clamp(1.4rem,5vw,1.8rem); line-height:1.45; text-align:center; margin:0 0 24px; color:var(--accent)}
+.letter p{font-family:var(--serif); font-size:1.22rem; line-height:1.7; margin:0 0 16px}
+.letter p:last-child{margin-bottom:0}
+h2{font-family:var(--serif); font-weight:500; font-size:1.7rem; margin:0 0 18px; color:var(--accent)}
+ul{list-style:none; margin:0; padding:0}
+li{position:relative; padding:0 0 0 26px; margin-bottom:14px}
+li:last-child{margin-bottom:0}
+li::before{content:""; position:absolute; left:2px; top:.7em; width:8px; height:8px; border-radius:50%; background:var(--gold)}
+.wish{text-align:center; font-family:var(--serif); font-style:italic; font-size:clamp(1.4rem,5vw,1.8rem); line-height:1.5; color:var(--ink); margin:56px 0 0; opacity:0; transition:opacity 1.6s ease}
+.wish.show{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  body,.hero p.lead,.hero h1,.hero .age,.hint,.music{animation:none}
+  .balloon,.confetti{animation:none; display:none}
+  .card,.wish{opacity:1; transform:none; filter:none; transition:none}
+}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<!-- Replace this audio file with your chosen song: change SONG_SRC in the script below -->
+<audio id="song" preload="none"></audio>
+
+<main>
+  <section class="hero">
+    
+    <h1>Happy Birthday, Charitha</h1>
+    <p class="age">three years of us</p>
+    <button class="music" id="music" type="button" aria-pressed="false"><span>Play celebration music</span></button>
+    <div class="hint" aria-hidden="true"></div>
+  </section>
+
+  <section class="card" aria-label="Birthday message">
+    <p class="message">3 years of friendship, trust, and countless memories — thank you for always being there.</p>
+    <div class="letter">
+      <p>Charitha, these three years have meant more to me than I can easily say. Not every day was easy, and I wouldn’t pretend it was. We’ve had our ups and downs, our fights, and even the silent days when neither of us knew what to say.</p>
+      <p>But somehow we always found our way back, and every time, a little stronger than before. That’s how I know this is real: it isn’t a friendship that never breaks, it’s one that keeps choosing to come back.</p>
+      <p>You’re my first female friend, and that bond matters to me deeply. You showed me what it feels like to be understood, to be trusted, and to trust someone in return.</p>
+      <p>Thank you for staying, for forgiving, and for being exactly who you are. I’m so grateful to have you.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="hl">
+    <h2 id="hl">3 Years Highlights</h2>
+    <ul>
+      <li>The fights that felt huge at the time, and the way we found our way back anyway.</li>
+      <li>The silent days that taught us how much we’d miss each other.</li>
+      <li>Becoming each other’s first real girl friend, and never taking that for granted.</li>
+    </ul>
+  </section>
+
+  <p class="wish">Wishing you a year of peace, joy, and everything you truly deserve.</p>
+</main>
+
+<script>
+(function(){
+  var sky=document.getElementById('sky');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cols=['#E58CA8','#F2B866','#F5C6B6','#B9A6D8','#9CC7B0'];
+  function r(a,b){return a+Math.random()*(b-a)}
+  if(!reduce){
+    for(var i=0;i<7;i++){
+      var b=document.createElement('div'); b.className='balloon';
+      b.style.cssText='left:'+r(4,90)+'%;--s:'+r(44,72)+'px;--c:'+cols[i%cols.length]+';--d:'+r(16,26)+'s;--delay:-'+r(0,18)+'s';
+      sky.appendChild(b);
+    }
+    for(var j=0;j<16;j++){
+      var c=document.createElement('div'); c.className='confetti';
+      c.style.cssText='left:'+r(0,100)+'%;--x:'+r(-60,60)+'px;--c:'+cols[j%cols.length]+';--d:'+r(14,24)+'s;--delay:-'+r(0,20)+'s;width:'+r(6,9)+'px;height:'+r(10,15)+'px';
+      sky.appendChild(c);
+    }
+  }
+  var audio=document.getElementById('song'), btn=document.getElementById('music'), label=btn.querySelector('span');
+  var SONG_SRC='remo-bgm.mp3'; // Replace this audio file with your chosen song
+  audio.src=SONG_SRC; audio.loop=true;
+  var playing=false, ctx=null, timer=null, step=0, usingSynth=false;
+  var scale=[523.25,659.25,783.99,880,783.99,659.25,587.33,659.25];
+  function tone(f){
+    var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.09,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+1.8);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+1.9);
+  }
+  // Fallback: a soft music-box melody plays if the audio file can't be loaded
+  function startSynth(){
+    try{ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); if(ctx.resume) ctx.resume(); }catch(e){ return false; }
+    usingSynth=true; tone(scale[0]); step=1;
+    timer=setInterval(function(){ var f=scale[step%scale.length]; tone(f); if(step%4===0) tone(f/2); step++; },600);
+    return true;
+  }
+  function setState(on){ playing=on; btn.setAttribute('aria-pressed',on?'true':'false'); label.textContent=on?'Pause music':'Play celebration music'; }
+  function stop(){ if(usingSynth){ clearInterval(timer); usingSynth=false; } else { audio.pause(); } setState(false); }
+  btn.addEventListener('click',function(){
+    if(playing){ stop(); return; }
+    var p; try{ p=audio.play(); }catch(e){}
+    if(p&&p.then){ p.then(function(){ setState(true); }).catch(function(){ setState(startSynth()); }); }
+    else { setState(startSynth()); }
+  });
+
+  var els=document.querySelectorAll('.card,.wish');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+    },{threshold:.25});
+    els.forEach(function(el){io.observe(el)});
+  } else { els.forEach(function(el){el.classList.add('show')}); }
+})();
+</script>
+</body>
+</html>
